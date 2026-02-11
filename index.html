@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Thinkaurus | Architect Your Vision</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-slate-950: #020617;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-slate-950);
+            color: #f8fafc;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Custom Architectural Grid Background */
+        .architect-grid {
+            background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-panel-heavy {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(40px) saturate(150%);
+            -webkit-backdrop-filter: blur(40px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .glow-sky {
+            box-shadow: 0 0 50px -10px rgba(14, 165, 233, 0.4);
+        }
+
+        .glow-amber {
+            box-shadow: 0 0 50px -10px rgba(245, 158, 11, 0.3);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(14, 165, 233, 0.2);
+            border-radius: 10px;
+        }
+
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(0.99); opacity: 0.9; }
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 4s infinite ease-in-out;
+        }
+
+        @keyframes blob-float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(40px, -60px) scale(1.15); }
+            66% { transform: translate(-30px, 30px) scale(0.9); }
+        }
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.2;
+            animation: blob-float 25s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .mic-active {
+            animation: mic-pulse 1.5s infinite ease-in-out;
+        }
+        @keyframes mic-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.6); transform: scale(1); }
+            70% { box-shadow: 0 0 0 20px rgba(14, 165, 233, 0); transform: scale(1.05); }
+            100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); transform: scale(1); }
+        }
+
+        .tracking-widest-xl {
+            letter-spacing: 0.5em;
+        }
+
+        .rounded-4xl {
+            border-radius: 3rem;
+        }
+        .rounded-5xl {
+            border-radius: 4rem;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "@google/genai": "https://esm.sh/@google/genai@1.40.0",
+    "lucide-react": "https://esm.sh/lucide-react@0.454.0?external=react",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="architect-grid min-h-screen selection:bg-sky-500/30 selection:text-white" role="application">
+    <!-- Background Nebula Blobs -->
+    <div class="blob w-[600px] h-[600px] bg-sky-600 top-[-150px] right-[-100px]"></div>
+    <div class="blob w-[500px] h-[500px] bg-amber-600 bottom-[-100px] left-[-150px]" style="animation-delay: -5s;"></div>
+    <div class="blob w-[400px] h-[400px] bg-indigo-700 top-[30%] left-[15%]" style="animation-delay: -10s;"></div>
+
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

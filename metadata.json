@@ -1,0 +1,7 @@
+{
+  "name": "Thinkaurus",
+  "description": "A collaborative platform for evolving group project seeds into refined group ideas through text and voice feedback.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
